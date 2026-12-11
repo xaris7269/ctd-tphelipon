@@ -168,9 +168,9 @@ def m2():
         ("rapport : tirs de firewall pour un spam", lambda: answer(
             "tirs_spam", "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"),
          "Vie du spam ÷ dégâts du firewall ; la ligne s'écrit tirs_spam=…"),
+    
+    
     ]
-
-
 def first_created(group):
     """Arguments of the first packet or defense created with creer_paquet / creer_defense."""
     created = engine._S.created[group] if engine else {}
@@ -477,3 +477,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

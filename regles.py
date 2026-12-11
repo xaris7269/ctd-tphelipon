@@ -40,10 +40,10 @@ delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 # attaque : vie retirée au serveur s'il passe     recompense : crédits s'il est bloqué
 # couleurs possibles : "rouge" "orange" "jaune" "vert" "cyan" "bleu" "violet" "rose" "blanc" "gris"
 
-spam_vie = 20
-spam_vitesse = 100
+spam_vie = 30
+spam_vitesse = 130
 spam_attaque = 1
-spam_recompense = 3
+spam_recompense = 4
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -130,7 +130,12 @@ def quand_vague_commence(numero):
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
-    bonus = 0
+    if vie == vie_serveur:
+        bonus = 30
+    elif vie >= 10:
+        bonus = 15
+    else:
+        bonus = 0
     return bonus
 
 
@@ -169,8 +174,11 @@ def vague(numero):
 #   formes : "enveloppe" "ver" "virus" "cadenas" "bombe"
 #
 # Une défense : elle apparaît en bas de l'écran, sur la touche suivante (4, 5, 6)
-#   creer_defense("identifiant", nom="...", prix=..., degats=..., portee=..., cadence=...,
-#                 ralentissement=..., couleur="...", forme="...")
+creer_defense("ids", nom="Sonde IDS",
+prix=60, degats=15, portee=180, cadence=2,
+couleur="blanc", forme="antenne")
+creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
+creer_amelioration("ids", "B", nom="Sonde longue portée", prix=45, portee=60)
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
 #
