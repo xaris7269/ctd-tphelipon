@@ -199,7 +199,7 @@ creer_amelioration("ids", "B", nom="Sonde longue portée", prix=45, portee=60)
 # dans envoyer() et dans les événements. Le nom, lui, est celui affiché à l'écran.
 #
 # Exemple : enlève le # au début de la ligne pour l'essayer.
-# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=90, attaque=4, recompense=12, couleur="rose", forme="bombe")
+# creer_paquet("cheval", nom="Cheval de Troie", vie=80, vitesse=95, attaque=4, recompense=12, couleur="rose", forme="bombe")
 
 
 lancer(globals())   # ne touche pas à cette ligne : elle lance le jeu
